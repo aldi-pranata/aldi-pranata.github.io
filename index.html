@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Makanan Khas Indonesia — Seri Video Facebook</title>
+<meta name="description" content="Cerita di balik makanan khas daerah Nusantara: sejarah, filosofi, dan fakta uniknya. Tayang 5x sehari di Facebook Ken Xeun.">
+<style>
+/* ===== hermes-hero ===== */
+/* ===== Design tokens ===== */
+  :root {
+    --kraft: #C9A87C;
+    --krem: #F7F0DC;
+    --stabilo: #FFE14D;
+    --cabai: #C0392B;
+    --daun: #2E7D32;
+    --hitam: #1A1A18;
+  }
+
+  /* ===== Reset dasar ===== */
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--kraft);
+    color: var(--hitam);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 600;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ===== Utilitas (prefix mk-) ===== */
+  .mk-card {
+    --torn: polygon(
+      0 6%, 4% 0, 10% 3%, 16% 0, 22% 5%, 28% 1%, 35% 4%, 42% 1%,
+      49% 4%, 56% 1%, 63% 4%, 70% 1%, 77% 4%, 84% 1%, 91% 4%, 97% 1%, 100% 5%,
+      100% 18%, 98% 22%, 100% 27%, 99% 32%, 100% 37%, 98% 42%, 100% 47%,
+      99% 52%, 100% 57%, 98% 62%, 100% 67%, 99% 72%, 100% 77%, 98% 82%,
+      100% 87%, 99% 92%, 100% 97%, 97% 100%, 92% 98%, 87% 100%, 82% 98%,
+      77% 100%, 72% 98%, 67% 100%, 62% 98%, 57% 100%, 52% 98%, 47% 100%,
+      42% 98%, 37% 100%, 32% 98%, 27% 100%, 22% 98%, 17% 100%, 12% 98%,
+      7% 100%, 2% 98%, 0 99%
+    );
+    position: relative;
+    background: var(--krem);
+    border-radius: 6px 18px 10px 22px / 14px 8px 20px 10px;
+    clip-path: var(--torn);
+    filter: drop-shadow(0 6px 0 rgba(26, 26, 24, 0.16));
+  }
+
+  .mk-tape {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 2;
+    width: 72px;
+    height: 22px;
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(255, 225, 77, 0.72) 0 5px,
+      rgba(255, 225, 77, 0.45) 5px 10px
+    );
+    border-left: 1px dashed rgba(26, 26, 24, 0.22);
+    border-right: 1px dashed rgba(26, 26, 24, 0.22);
+    transform: rotate(-8deg);
+    pointer-events: none;
+  }
+
+  .mk-highlight {
+    padding: 0 0.05em;
+    background: linear-gradient(
+      180deg,
+      transparent 55%,
+      var(--stabilo) 55%,
+      var(--stabilo) 92%,
+      transparent 92%
+    );
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .mk-label {
+    display: inline-block;
+    margin: 0;
+    padding: 9px 12px;
+    background: var(--hitam);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    clip-path: polygon(0 0, 100% 0, 99% 100%, 0 96%);
+  }
+
+  .mk-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 14px 22px;
+    border: 3px solid var(--hitam);
+    border-radius: 999px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s ease, background-color 0.12s ease;
+  }
+
+  .mk-btn--primary { background: var(--cabai); color: #FFFFFF; }
+  .mk-btn--primary:hover { background: #A93226; }
+  .mk-btn--ghost { background: var(--krem); color: var(--hitam); }
+  .mk-btn--ghost:hover { background: #FFFFFF; }
+  .mk-btn:active { transform: translateY(2px); }
+  .mk-btn:focus-visible { outline: 3px solid var(--daun); outline-offset: 3px; }
+
+  /* ===== Hero ===== */
+  .mk-hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(18px, 4.5vw, 32px) clamp(16px, 4vw, 24px) clamp(30px, 6vw, 56px);
+    background: var(--kraft);
+  }
+
+  /* Tekstur noise CSS murni (SVG feTurbulence di-embed sebagai data URI) */
+  .mk-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.32;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+
+  .mk-hero-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    gap: clamp(22px, 4vw, 34px);
+    align-items: center;
+  }
+
+  .mk-hero-copy { min-width: 0; }
+
+  .mk-hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 clamp(14px, 3vw, 22px);
+  }
+
+  .mk-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    background: var(--krem);
+    border: 2px solid var(--hitam);
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .mk-hero-badge::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cabai);
+  }
+
+  .mk-hero-title {
+    margin: 0 0 14px;
+    font-size: clamp(1.9rem, 9.6vw, 3.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    font-weight: 900;
+    text-wrap: balance;
+  }
+
+  .mk-hero-tagline {
+    max-width: 46ch;
+    margin: 0 0 22px;
+    font-size: clamp(14px, 3.6vw, 17px);
+    line-height: 1.45;
+    font-weight: 600;
+  }
+
+  .mk-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 18px;
+  }
+
+  .mk-hero-actions .mk-btn {
+    flex: 1 1 100%;
+  }
+
+  @media (min-width: 520px) {
+    .mk-hero-actions .mk-btn { flex: 0 1 auto; }
+  }
+
+  .mk-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin: 0;
+    padding-top: 14px;
+    border-top: 2px dashed rgba(26, 26, 24, 0.4);
+    font-size: 12px;
+    line-height: 1.45;
+    font-weight: 700;
+  }
+
+  .mk-hero-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--cabai);
+    flex: 0 0 auto;
+  }
+
+  .mk-hero-meta strong { font-weight: 800; }
+
+  .mk-hero-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: clamp(250px, 62vw, 320px);
+    isolation: isolate;
+  }
+
+  .mk-hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    border: 3px dashed rgba(26, 26, 24, 0.35);
+    background: rgba(247, 240, 220, 0.45);
+    pointer-events: none;
+  }
+
+  .mk-hero-blob--1 {
+    width: 82%;
+    aspect-ratio: 1;
+    top: 4%;
+    left: 7%;
+  }
+
+  .mk-hero-blob--2 {
+    width: 42%;
+    aspect-ratio: 1;
+    right: 1%;
+    bottom: 10%;
+    border-style: solid;
+    border-color: rgba(192, 57, 43, 0.55);
+    background: rgba(192, 57, 43, 0.1);
+  }
+
+  .mk-hero-float {
+    position: absolute;
+    width: clamp(92px, 25vw, 136px);
+    padding: 16px 14px 14px;
+    animation: mkBob 5s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .mk-hero-float svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .mk-hero-float--a { top: 2%; left: 0; animation-delay: 0s; }
+  .mk-hero-float--b { top: 20%; right: 0; animation-delay: -1.4s; }
+  .mk-hero-float--c { bottom: 4%; left: 9%; animation-delay: -2.6s; }
+  .mk-hero-float--d { bottom: 14%; right: 4%; animation-delay: -3.4s; }
+
+  @keyframes mkBob {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+    50% { transform: translate3d(0, -8px, 0) rotate(2deg); }
+  }
+
+  @media (min-width: 820px) {
+    .mk-hero-inner {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(28px, 4vw, 56px);
+    }
+
+    .mk-hero-art { min-height: 400px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mk-hero-float { animation: none; }
+    .mk-btn { transition: none; }
+  }
+/* ===== haiku-galeri ===== */
+.hg-galeri{background:var(--kraft,#C9A87C);padding:48px 16px 56px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--hitam,#1A1A18);box-sizing:border-box;overflow:hidden}
+.hg-galeri *,.hg-galeri *::before,.hg-galeri *::after{box-sizing:border-box}
+.hg-head{text-align:center;margin:0 auto 28px;max-width:560px}
+.hg-title{display:inline-block;font-weight:900;font-size:clamp(28px,8vw,44px);line-height:1.1;margin:0 0 10px;padding:0 10px;text-transform:uppercase;background:linear-gradient(transparent 52%,var(--stabilo,#FFE14D) 52%,var(--stabilo,#FFE14D) 92%,transparent 92%);color:var(--hitam,#1A1A18)}
+.hg-sub{margin:0;font-size:15px;font-weight:700;color:#3a2a1a}
+.hg-grid{display:flex;flex-direction:column;gap:28px;max-width:520px;margin:0 auto;padding:0}
+.hg-card{position:relative;background:var(--krem,#F7F0DC);padding:34px 18px 22px;margin:0;transform:rotate(-1deg);transition:transform .2s ease,box-shadow .2s ease;box-shadow:0 6px 0 rgba(26,26,24,.18),0 14px 24px rgba(40,25,10,.28);clip-path:polygon(0% 3%,4% 0%,18% 1.5%,35% 0%,52% 1.8%,70% 0%,86% 1.2%,100% 0%,99% 18%,100% 36%,98.5% 55%,100% 74%,99% 90%,100% 100%,84% 98.5%,66% 100%,48% 98%,30% 100%,14% 98.4%,0% 100%,1% 82%,0% 64%,1.5% 45%,0% 26%,1% 12%);}
+.hg-card--alt{transform:rotate(1deg)}
+.hg-card:hover,.hg-card:focus-within,.hg-card:active{transform:rotate(0deg) translateY(-3px);box-shadow:0 9px 0 rgba(26,26,24,.18),0 18px 30px rgba(40,25,10,.32)}
+.hg-tape{position:absolute;top:-10px;width:86px;height:26px;background:rgba(255,225,77,.72);box-shadow:0 1px 2px rgba(0,0,0,.12);pointer-events:none;z-index:2}
+.hg-tape--l{left:-14px;transform:rotate(-14deg)}
+.hg-tape--r{right:-14px;transform:rotate(12deg)}
+.hg-label{display:inline-block;background:var(--hitam,#1A1A18);color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em;padding:5px 10px;margin-bottom:12px}
+.hg-food{margin:0 0 6px;font-weight:900;font-size:clamp(30px,9vw,42px);line-height:1;text-transform:uppercase;color:var(--hitam,#1A1A18)}
+.hg-region{display:flex;align-items:center;gap:6px;margin:0 0 14px;font-weight:700;font-size:15px;color:var(--cabai,#C0392B)}
+.hg-region svg{width:16px;height:16px;flex:0 0 16px;fill:var(--cabai,#C0392B)}
+.hg-art{display:block;width:100%;max-width:260px;height:auto;margin:0 auto 14px}
+.hg-hook{margin:0 0 18px;font-size:16px;line-height:1.45;font-weight:700;color:#2a2018;overflow-wrap:anywhere;word-break:break-word}
+.hg-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:12px 16px;background:var(--daun,#2E7D32);color:#fff;font-weight:800;font-size:16px;text-decoration:none;border:3px solid var(--hitam,#1A1A18);box-shadow:4px 4px 0 var(--hitam,#1A1A18);transition:transform .12s ease,box-shadow .12s ease}
+.hg-btn:hover,.hg-btn:focus-visible,.hg-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--hitam,#1A1A18);outline:none}
+.hg-btn svg{width:18px;height:18px;fill:#fff;flex:0 0 18px}
+@media (min-width:720px){
+.hg-galeri{padding:72px 32px}
+.hg-grid{flex-direction:row;justify-content:center;align-items:stretch;max-width:980px;gap:48px}
+.hg-card{flex:1 1 0;max-width:460px}
+}
+@media (prefers-reduced-motion:reduce){.hg-card,.hg-btn{transition:none}}
+/* ===== astra-segera ===== */
+.as-segera {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 30px 16px 36px;
+  color: var(--hitam, #1A1A18);
+  background: var(--kraft, #C9A87C);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.as-segera *,
+.as-segera *::before,
+.as-segera *::after {
+  box-sizing: border-box;
+}
+.as-wrap {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.as-heading {
+  margin: 0 0 14px;
+  font-size: clamp(27px, 8vw, 40px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+.as-heading-text {
+  display: inline;
+  padding: 0 5px 3px;
+  background: linear-gradient(transparent 48%, var(--stabilo, #FFE14D) 48%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.as-schedule {
+  display: block;
+  margin: 0 0 22px;
+  padding: 12px 14px;
+  border-radius: 3px 12px 4px 10px;
+  color: #fff;
+  background: var(--hitam, #1A1A18);
+  box-shadow: 3px 4px 0 rgba(26, 26, 24, .16);
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.as-schedule strong {
+  color: var(--stabilo, #FFE14D);
+}
+.as-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 12px;
+  align-items: stretch;
+}
+.as-card {
+  position: relative;
+  min-width: 0;
+  padding: 17px 13px 15px;
+  border: 1px solid rgba(26, 26, 24, .12);
+  border-radius: 3px 14px 5px 11px;
+  color: var(--hitam, #1A1A18);
+  background: var(--krem, #F7F0DC);
+  box-shadow: 3px 5px 0 rgba(72, 51, 27, .19);
+  transform: rotate(-.7deg);
+  overflow-wrap: anywhere;
+}
+.as-card:nth-child(4n + 2) {
+  transform: rotate(.8deg);
+}
+.as-card:nth-child(4n + 3) {
+  transform: rotate(.45deg);
+}
+.as-card:nth-child(4n) {
+  transform: rotate(-.5deg);
+}
+.as-tape {
+  position: absolute;
+  top: -7px;
+  right: 13px;
+  width: 43px;
+  height: 15px;
+  background: rgba(255, 225, 77, .78);
+  box-shadow: 0 1px 2px rgba(26, 26, 24, .12);
+  transform: rotate(5deg);
+}
+.as-card:nth-child(3n) .as-tape {
+  right: auto;
+  left: 14px;
+  transform: rotate(-6deg);
+}
+.as-card:nth-child(3n + 1) .as-tape {
+  display: none;
+}
+.as-ep {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 4px 8px 3px;
+  border-radius: 2px 7px 3px 6px;
+  color: #fff;
+  background: var(--hitam, #1A1A18);
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1.1;
+  letter-spacing: .08em;
+}
+.as-title {
+  margin: 0 0 4px;
+  font-size: clamp(16px, 4.5vw, 20px);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+.as-region {
+  margin: 0 0 10px;
+  color: var(--daun, #2E7D32);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.as-hook {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 2px solid rgba(192, 57, 43, .55);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.42;
+}
+.as-hook::before {
+  content: "✦ ";
+  color: var(--cabai, #C0392B);
+  font-weight: 900;
+}
+@media (max-width: 330px) {
+  .as-segera {
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+  .as-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+  }
+  .as-card {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
+/* ===== grok-daerah ===== */
+.gd-daerah {
+  background: var(--kraft);
+  padding: 2rem 1rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--hitam);
+}
+
+.gd-title {
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 1.25rem;
+  color: var(--hitam);
+  background: linear-gradient(transparent 58%, var(--stabilo) 58%, var(--stabilo) 92%, transparent 92%);
+  display: table;
+  margin-left: auto;
+  margin-right: auto;
+  padding: .08em .35em;
+  line-height: 1.18;
+}
+
+.gd-subtitle {
+  max-width: 700px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+  font-size: 1.25rem;
+  color: var(--hitam);
+}
+
+.gd-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+  .gd-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .gd-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.gd-card {
+  background: var(--krem);
+  border: 4px solid var(--hitam);
+  border-radius: 30px 12px 40px 18px;
+  box-shadow: 6px 6px 0 var(--hitam);
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gd-card:hover {
+  transform: scale(1.03) rotate(1deg);
+}
+
+.gd-label {
+  padding: 1.25rem 1rem 0.75rem;
+  background: var(--hitam);
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.gd-label .gd-count::after { content: ' makanan'; }
+.gd-label .gd-count {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.gd-icon {
+  width: 52px;
+  height: 52px;
+  display: block;
+  margin: .9rem auto .2rem;
+  fill: var(--daun);
+  stroke: var(--hitam);
+  stroke-width: 5;
+  filter: drop-shadow(3px 3px 0 var(--hitam));
+}
+
+.gd-foods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem 1.25rem;
+  justify-content: center;
+}
+
+.gd-chip {
+  background: var(--krem);
+  color: var(--hitam);
+  padding: 0.45rem 1.1rem;
+  border: 3px solid var(--hitam);
+  border-radius: 9999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 2px 2px 0 var(--hitam);
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.gd-chip.highlight {
+  background: var(--stabilo);
+  color: var(--hitam);
+  box-shadow: 2px 2px 0 var(--stabilo);
+  transform: rotate(-2deg);
+}
+
+.gd-tape {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 110px;
+  height: 26px;
+  background: rgba(255,225,77,.75);
+  border-left: 2px dashed rgba(26,26,24,.25);
+  border-right: 2px dashed rgba(26,26,24,.25);
+  opacity: .9;
+  z-index: 3;
+  transform: translateX(-50%) rotate(-4deg);
+  color: transparent;
+  font-size: 0;
+}
+/* ===== glm-fakta ===== */
+/* ===== glm-fakta: FAKTA UNIK + TENTANG SERI (kolase kertas + teks kinetik) ===== */
+.gf-wrap {
+  background: var(--kraft);
+  padding: 2.5rem 1rem 3rem;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: var(--hitam);
+  overflow-x: hidden;
+}
+
+.gf-section-title {
+  text-align: center;
+  font-size: clamp(1.9rem, 7.5vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  margin: 0 0 1.5rem;
+}
+
+.gf-hl {
+  background: linear-gradient(100deg, transparent 2%, var(--stabilo) 6%, var(--stabilo) 94%, transparent 98%);
+  padding: 0.08em 0.3em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.gf-card {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--krem);
+  padding: 2.4rem 1.1rem 1.6rem;
+  clip-path: polygon(
+    0.4% 1.2%, 4% 0.4%, 9% 1.5%, 14% 0.6%, 19% 1.4%, 24% 0.5%, 29% 1.3%, 34% 0.6%,
+    39% 1.4%, 44% 0.5%, 49% 1.3%, 54% 0.6%, 59% 1.4%, 64% 0.5%, 69% 1.3%, 74% 0.6%,
+    79% 1.4%, 84% 0.5%, 89% 1.3%, 94% 0.6%, 98% 1.2%, 99.6% 3%, 99.2% 8%, 99.7% 13%,
+    99.1% 18%, 99.6% 23%, 99.2% 28%, 99.7% 33%, 99.1% 38%, 99.6% 43%, 99.2% 48%,
+    99.7% 53%, 99.1% 58%, 99.6% 63%, 99.2% 68%, 99.7% 73%, 99.1% 78%, 99.6% 83%,
+    99.2% 88%, 99.7% 93%, 99.4% 98%, 97% 99.4%, 92% 98.7%, 87% 99.5%, 82% 98.8%,
+    77% 99.5%, 72% 98.7%, 67% 99.4%, 62% 98.8%, 57% 99.5%, 52% 98.7%, 47% 99.4%,
+    42% 98.8%, 37% 99.5%, 32% 98.7%, 27% 99.4%, 22% 98.8%, 17% 99.5%, 12% 98.7%,
+    7% 99.4%, 2% 98.8%, 0.3% 97%, 0.8% 92%, 0.3% 87%, 0.9% 82%, 0.3% 77%, 0.8% 72%,
+    0.3% 67%, 0.9% 62%, 0.3% 57%, 0.8% 52%, 0.3% 47%, 0.9% 42%, 0.3% 37%, 0.8% 32%,
+    0.3% 27%, 0.9% 22%, 0.3% 17%, 0.8% 12%, 0.3% 7%
+  );
+  box-shadow: 8px 10px 0 rgba(26, 26, 24, 0.85);
+}
+
+.gf-tape {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 128px;
+  height: 30px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(255, 225, 77, 0.75);
+  border-left: 1px dashed rgba(26, 26, 24, 0.18);
+  border-right: 1px dashed rgba(26, 26, 24, 0.18);
+  box-shadow: 0 2px 4px rgba(26, 26, 24, 0.2);
+}
+
+.gf-label {
+  display: inline-block;
+  background: var(--hitam);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  padding: 0.45em 1.1em;
+  border-radius: 4px 10px 5px 12px;
+  box-shadow: 3px 3px 0 rgba(26, 26, 24, 0.35);
+}
+
+.gf-headnote {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+  margin: -0.75rem 0 1.1rem;
+}
+
+.gf-cardlabel {
+  text-align: center;
+}
+
+/* ---------- SECTION 1 : FAKTA UNIK ---------- */
+.gf-stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.gf-slide {
+  display: none;
+  text-align: center;
+}
+
+.gf-slide.gf-active {
+  display: block;
+  animation: gfIn 0.45s ease both;
+}
+
+@keyframes gfIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.gf-facttext {
+  font-size: clamp(1.15rem, 4.6vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.45;
+  margin: 1.1rem auto 0.4rem;
+  max-width: 560px;
+}
+
+.gf-facttext .gf-hl { padding: 0.05em 0.22em; }
+
+.gf-num {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--cabai);
+}
+
+.gf-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+.gf-arrow {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  border: 3px solid var(--hitam);
+  background: var(--stabilo);
+  border-radius: 50% 40% 50% 42%;
+  box-shadow: 3px 3px 0 var(--hitam);
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--hitam);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gf-arrow:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--hitam);
+}
+
+.gf-arrow:focus-visible {
+  outline: 3px dashed var(--cabai);
+  outline-offset: 3px;
+}
+
+.gf-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.gf-dot {
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border: 2px solid var(--hitam);
+  border-radius: 50% 46% 52% 48%;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gf-dot:focus-visible {
+  outline: 2px dashed var(--cabai);
+  outline-offset: 3px;
+}
+
+.gf-dot.gf-on {
+  background: var(--cabai);
+  transform: scale(1.25);
+}
+
+/* ---------- SECTION 2 : TENTANG ---------- */
+.gf-about-card p {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.65;
+  margin: 0 0 0.9rem;
+  text-align: left;
+}
+
+.gf-about-card p:last-of-type { margin-bottom: 0; }
+
+.gf-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.gf-badge {
+  background: var(--hitam);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 0.4em 0.9em;
+  border-radius: 3px 9px 4px 10px;
+  box-shadow: 2px 2px 0 rgba(26, 26, 24, 0.3);
+  white-space: nowrap;
+}
+
+.gf-badge.gf-b2 { transform: rotate(-2deg); background: var(--daun); border: 2px solid var(--hitam); }
+.gf-badge.gf-b3 { transform: rotate(1.5deg); background: var(--cabai); border: 2px solid var(--hitam); }
+
+.gf-jadwal {
+  margin-top: 1.35rem;
+  border-top: 2px dashed rgba(26, 26, 24, 0.35);
+  padding-top: 1.05rem;
+}
+
+.gf-jadwal-label {
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  opacity: 0.75;
+  margin-bottom: 0.7rem;
+}
+
+.gf-jam {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.gf-jam span {
+  display: inline-block;
+  background: #fff;
+  border: 2px solid var(--hitam);
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 0.3em 0.6em;
+  border-radius: 8px 3px 9px 4px;
+  box-shadow: 2px 2px 0 rgba(26, 26, 24, 0.35);
+  white-space: nowrap;
+}
+
+.gf-foot {
+  margin-top: 1.1rem;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0.6;
+}
+
+@media (min-width: 640px) {
+  .gf-wrap { padding: 3.5rem 1.5rem 4rem; }
+  .gf-card { padding: 3rem 2.5rem 2.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gf-slide.gf-active { animation: none; }
+  .gf-arrow, .gf-dot { transition: none; }
+}
+/* ===== deepseek-footer ===== */
+/* ===== Footer — Makanan Khas Indonesia (kolase kertas + teks kinetik) ===== */
+.df-footer{
+  --df-kraft: var(--kraft, #C9A87C);
+  --df-krem: var(--krem, #F7F0DC);
+  --df-stabilo: var(--stabilo, #FFE14D);
+  --df-cabai: var(--cabai, #C0392B);
+  --df-daun: var(--daun, #2E7D32);
+  --df-hitam: var(--hitam, #1A1A18);
+
+  position: relative;
+  overflow: hidden;
+  padding: 40px 16px 28px;
+  background-color: var(--df-kraft);
+  background-image:
+    radial-gradient(rgba(26,26,24,.055) 1px, transparent 1.2px),
+    radial-gradient(rgba(255,255,255,.16) 1px, transparent 1.2px),
+    linear-gradient(160deg, rgba(255,255,255,.14), rgba(26,26,24,.06));
+  background-size: 7px 7px, 11px 11px, 100% 100%;
+  background-position: 0 0, 4px 6px, 0 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  color: var(--df-hitam);
+  -webkit-text-size-adjust: 100%;
+  box-sizing: border-box;
+}
+.df-footer *,
+.df-footer *::before,
+.df-footer *::after{ box-sizing: border-box; }
+
+/* ---------- dekorasi SVG flat ---------- */
+.df-deco{
+  position: absolute;
+  pointer-events: none;
+  opacity: .95;
+  z-index: 0;
+}
+.df-deco svg{ display: block; width: 100%; height: 100%; }
+.df-deco--chili{ width: 86px; height: 86px; right: -14px; top: 10px; transform: rotate(-14deg); }
+.df-deco--leaf{ width: 96px; height: 96px; left: -22px; bottom: 74px; transform: rotate(12deg); opacity: .9; }
+.df-deco--chili2{ width: 54px; height: 54px; left: 6px; top: 6px; transform: rotate(18deg); opacity: .85; }
+
+/* ---------- kartu ajakan ---------- */
+.df-wrap{ position: relative; z-index: 1; max-width: 560px; margin: 0 auto; }
+
+.df-cardwrap{
+  position: relative;
+  filter: drop-shadow(0 10px 0 rgba(26,26,24,.16)) drop-shadow(0 2px 6px rgba(26,26,24,.22));
+}
+
+.df-card{
+  position: relative;
+  padding: 30px 20px 26px;
+  background-color: var(--df-krem);
+  background-image:
+    linear-gradient(115deg, rgba(255,255,255,.55), rgba(201,168,124,.10) 55%, rgba(26,26,24,.05)),
+    repeating-linear-gradient(92deg, rgba(26,26,24,.022) 0 2px, transparent 2px 6px);
+  /* tepi sobek kertas */
+  clip-path: polygon(
+    0% 2.4%, 6% 0.7%, 14% 2.1%, 23% 0.5%, 33% 2.0%, 44% 0.6%, 55% 2.2%,
+    66% 0.5%, 77% 1.9%, 88% 0.6%, 97% 2.3%, 100% 3.2%,
+    99.2% 13%, 100% 24%, 99.0% 36%, 100% 47%, 99.3% 59%, 100% 70%,
+    99.0% 81%, 100% 91%, 98.8% 97.6%,
+    91% 99.4%, 80% 98.1%, 69% 99.6%, 57% 98.2%, 46% 99.7%, 34% 98.0%,
+    23% 99.5%, 12% 98.1%, 4% 99.4%, 0% 96.8%,
+    0.9% 86%, 0% 74%, 1.1% 62%, 0% 50%, 0.8% 38%, 0% 26%, 1.0% 14%
+  );
+}
+
+/* selotip kuning transparan */
+.df-tape{
+  position: absolute;
+  width: 78px;
+  height: 26px;
+  background: linear-gradient(105deg, rgba(255,225,77,.82), rgba(255,225,77,.62));
+  box-shadow: 0 1px 0 rgba(26,26,24,.10);
+  z-index: 2;
+}
+.df-tape::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, rgba(255,255,255,.30) 0 2px, transparent 2px 5px);
+  opacity: .55;
+}
+.df-tape--tl{ top: -10px; left: -12px; transform: rotate(-7deg); }
+.df-tape--br{ bottom: -9px; right: -12px; transform: rotate(-5deg); }
+.df-tape--tr{ top: -9px; right: 14px; transform: rotate(6deg); width: 62px; height: 22px; }
+
+/* label kecil di atas judul */
+.df-eyebrow{
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 5px 11px 6px;
+  background: var(--df-hitam);
+  color: #fff;
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  transform: rotate(-1.5deg);
+}
+
+.df-title{
+  margin: 0 0 16px;
+  font-size: clamp(23px, 7.6vw, 40px);
+  line-height: 1.14;
+  letter-spacing: -.01em;
+  font-weight: 900;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+/* stabilo kuning di balik judul */
+.df-hl{
+  display: inline;
+  background-image: linear-gradient(transparent 12%, var(--df-stabilo) 12%, var(--df-stabilo) 88%, transparent 88%);
+  background-repeat: no-repeat;
+  padding: 0 .1em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.df-lead{
+  margin: 0 0 18px;
+  font-size: 15.5px;
+  line-height: 1.62;
+  font-weight: 600;
+  color: #2b2a26;
+  text-wrap: pretty;
+}
+.df-lead strong{ font-weight: 900; color: var(--df-hitam); }
+
+/* jam tayang sebagai chip */
+.df-times{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.df-times li{
+  padding: 4px 9px 5px;
+  background: #fff;
+  border: 2px solid var(--df-hitam);
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 2px 2px 0 rgba(26,26,24,.85);
+}
+.df-times li:nth-child(2n){ transform: rotate(-1.6deg); }
+.df-times li:nth-child(3n){ transform: rotate(1.4deg); background: #fffdf3; }
+
+/* tombol */
+.df-btn{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 58px;
+  margin: 22px 0 0;
+  padding: 15px 18px;
+  background: var(--df-cabai);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: .015em;
+  text-align: center;
+  text-decoration: none;
+  border: 3px solid var(--df-hitam);
+  border-radius: 4px;
+  box-shadow: 5px 5px 0 var(--df-hitam);
+  transition: transform .12s ease, box-shadow .12s ease, background-color .12s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.df-btn svg{ width: 22px; height: 22px; flex: 0 0 auto; display: block; }
+.df-btn:active{
+  transform: translate(4px, 4px);
+  box-shadow: 1px 1px 0 var(--df-hitam);
+  background: #a8301f;
+}
+.df-btn:focus-visible{
+  outline: 3px solid var(--df-stabilo);
+  outline-offset: 3px;
+}
+@media (hover: hover){
+  .df-btn:hover{ background: #a8301f; transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--df-hitam); }
+}
+.df-btn-sub{
+  display: block;
+  margin: 9px 0 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-align: center;
+  color: rgba(26,26,24,.62);
+}
+
+/* ---------- navigasi anchor ---------- */
+.df-nav{
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin: 30px auto 0;
+  padding: 16px 14px 15px;
+  background: rgba(247,240,220,.72);
+  border: 2px dashed rgba(26,26,24,.42);
+  border-radius: 5px;
+}
+.df-nav-t{
+  display: block;
+  margin: 0 0 10px;
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(26,26,24,.6);
+  text-align: center;
+}
+.df-nav ul{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.df-nav a{
+  display: inline-block;
+  padding: 7px 11px 8px;
+  background: var(--df-krem);
+  color: var(--df-hitam);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-decoration: none;
+  border: 2px solid rgba(26,26,24,.82);
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 rgba(26,26,24,.55);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.df-nav a:active{ transform: translate(2px, 2px); box-shadow: 0 0 0 rgba(0,0,0,0); }
+.df-nav a:focus-visible{ outline: 3px solid var(--df-cabai); outline-offset: 2px; }
+@media (hover: hover){
+  .df-nav a:hover{ background: var(--df-stabilo); }
+}
+
+/* ---------- kredit ---------- */
+.df-credits{
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin: 24px auto 0;
+}
+.df-credits-label{
+  display: block;
+  padding: 12px 13px 13px;
+  background: var(--df-hitam);
+  color: #fff;
+  font-size: 11.5px;
+  line-height: 1.55;
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-align: center;
+  border-radius: 3px;
+  overflow-wrap: anywhere;
+}
+.df-credits-label b{
+  color: var(--df-stabilo);
+  font-weight: 900;
+}
+.df-credits-label .df-dot{ color: var(--df-stabilo); padding: 0 .18em; }
+.df-copy{
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  margin: 10px auto 0;
+  padding: 0 4px;
+  font-size: 11px;
+  line-height: 1.6;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-align: center;
+  color: rgba(26,26,24,.72);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- layar sangat kecil ---------- */
+@media (max-width: 340px){
+  .df-footer{ padding-left: 12px; padding-right: 12px; }
+  .df-card{ padding: 26px 15px 22px; }
+  .df-btn{ font-size: 16.5px; min-height: 54px; }
+  .df-deco--chili{ width: 66px; height: 66px; }
+  .df-deco--leaf{ width: 72px; height: 72px; }
+}
+@media (min-width: 640px){
+  .df-footer{ padding: 56px 24px 36px; }
+  .df-card{ padding: 40px 34px 34px; }
+  .df-lead{ font-size: 16.5px; }
+  .df-btn{ font-size: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .df-btn, .df-nav a{ transition: none; }
+}
+/* ===== perakitan koordinator ===== */
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; }
+</style>
+</head>
+<body>
+<!-- ===== hermes-hero ===== -->
+<header class="mk-hero">
+  <div class="mk-hero-inner">
+    <div class="mk-hero-copy">
+      <div class="mk-hero-top">
+        <p class="mk-label">Seri video Facebook • 5x sehari</p>
+        <span class="mk-hero-badge">Kolase kertas</span>
+      </div>
+
+      <h1 class="mk-hero-title">
+        MAKANAN<br>
+        <span class="mk-highlight">KHAS</span> INDONESIA
+      </h1>
+
+      <p class="mk-hero-tagline">
+        Cerita di balik makanan daerah Nusantara — sejarah, filosofi, dan fakta uniknya, dalam video kolase kertas 1 menit.
+      </p>
+
+      <div class="mk-hero-actions">
+        <a class="mk-btn mk-btn--primary" href="https://facebook.com/" target="_blank" rel="noopener noreferrer">Tonton di Facebook</a>
+        <a class="mk-btn mk-btn--ghost" href="#galeri">Lihat Episode</a>
+      </div>
+
+      <p class="mk-hero-meta">
+        <span class="mk-hero-dot" aria-hidden="true"></span>
+        <span>Tayang tiap hari</span>
+        <span>07.05</span>
+        <span aria-hidden="true">•</span>
+        <span>10.05</span>
+        <span aria-hidden="true">•</span>
+        <span>13.05</span>
+        <span aria-hidden="true">•</span>
+        <span>16.05</span>
+        <span aria-hidden="true">•</span>
+        <span>19.05</span>
+        <strong>WIB</strong>
+      </p>
+    </div>
+
+    <div class="mk-hero-art" role="img" aria-label="Ilustrasi mangkuk rendang, cabai, daun, dan peta pin">
+      <div class="mk-hero-blob mk-hero-blob--1" aria-hidden="true"></div>
+      <div class="mk-hero-blob mk-hero-blob--2" aria-hidden="true"></div>
+
+      <div class="mk-hero-float mk-card mk-hero-float--a" aria-hidden="true">
+        <span class="mk-tape"></span>
+        <svg viewBox="0 0 120 120" focusable="false">
+          <path d="M18 62h84l-8 27c-4 12-14 18-28 18s-24-6-28-18z" fill="#C9A87C" stroke="#1A1A18" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M28 66h64l-6 19c-3 8-10 12-22 12s-19-4-22-12z" fill="#F7F0DC"/>
+          <path d="M42 58c0-7 8-9 10-2 4-7 13-6 15 1" fill="none" stroke="#1A1A18" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+          <path d="M74 56c2-7 11-7 13 0" fill="none" stroke="#1A1A18" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+          <path d="M58 46c4-8 16-8 20 0-6 2-12 2-18-2z" fill="#C0392B" stroke="#1A1A18" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M82 52c0-6 8-7 10-2" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="40" cy="76" r="4" fill="#C0392B"/>
+          <circle cx="82" cy="80" r="3" fill="#2E7D32"/>
+        </svg>
+      </div>
+
+      <div class="mk-hero-float mk-card mk-hero-float--b" aria-hidden="true">
+        <span class="mk-tape"></span>
+        <svg viewBox="0 0 120 120" focusable="false">
+          <path d="M46 92c-16-10-20-32-8-46 8-10 22-8 28 4 8 16 2 36-20 42z" fill="#C0392B" stroke="#1A1A18" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M72 48c-2-12 2-22 12-28 2-10-4-18-12-22" fill="none" stroke="#2E7D32" stroke-width="5" stroke-linecap="round"/>
+          <path d="M74 44c4-4 10-4 14 0" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linecap="round"/>
+          <path d="M34 70c-8-2-12-10-10-20 6-2 12 4 12 12 0 8-6 14-14 18z" fill="#C0392B" stroke="#1A1A18" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M46 56c-2-8 0-16 8-22" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linecap="round"/>
+          <path d="M52 34c6-4 14-2 16 4" fill="none" stroke="#F7F0DC" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+        </svg>
+      </div>
+
+      <div class="mk-hero-float mk-card mk-hero-float--c" aria-hidden="true">
+        <span class="mk-tape"></span>
+        <svg viewBox="0 0 120 120" focusable="false">
+          <path d="M18 102C18 48 54 14 106 14c0 52-34 88-88 88z" fill="#2E7D32" stroke="#1A1A18" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M28 90C48 66 72 42 98 28" fill="none" stroke="#F7F0DC" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+          <path d="M40 78l10-8M52 62l10-8M66 48l8-6" fill="none" stroke="#F7F0DC" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+        </svg>
+      </div>
+
+      <div class="mk-hero-float mk-card mk-hero-float--d" aria-hidden="true">
+        <span class="mk-tape"></span>
+        <svg viewBox="0 0 120 120" focusable="false">
+          <path d="M60 16c-19 0-34 14-34 32 0 23 34 56 34 56s34-33 34-56c0-18-15-32-34-32z" fill="#C0392B" stroke="#1A1A18" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="60" cy="48" r="14" fill="#F7F0DC" stroke="#1A1A18" stroke-width="3"/>
+          <path d="M60 38v10l7 5" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="60" cy="86" r="4" fill="#F7F0DC" opacity="0.9"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- ===== haiku-galeri ===== -->
+<section id="galeri" class="hg-galeri">
+  <header class="hg-head">
+    <h2 class="hg-title">Episode Terbit</h2>
+    <p class="hg-sub">Dua makanan khas Indonesia, sudah tayang di Facebook. Tonton reel-nya.</p>
+  </header>
+
+  <div class="hg-grid">
+
+    <article class="hg-card">
+      <span class="hg-tape hg-tape--l" aria-hidden="true"></span>
+      <span class="hg-tape hg-tape--r" aria-hidden="true"></span>
+      <span class="hg-label">EPISODE 1</span>
+      <h3 class="hg-food">Bika Ambon</h3>
+      <p class="hg-region">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        Medan, Sumatera Utara
+      </p>
+      <svg class="hg-art" viewBox="0 0 260 180" role="img" aria-label="Ilustrasi bika ambon: kue kuning berongga">
+        <ellipse cx="130" cy="168" rx="110" ry="8" fill="rgba(26,26,24,.2)"/>
+        <rect x="30" y="50" width="200" height="110" rx="14" fill="#F4C430" stroke="#1A1A18" stroke-width="4"/>
+        <rect x="30" y="50" width="200" height="22" rx="10" fill="#FFE14D" stroke="#1A1A18" stroke-width="4"/>
+        <g fill="#D9A21B">
+          <circle cx="62" cy="94" r="7"/><circle cx="90" cy="110" r="6"/><circle cx="118" cy="90" r="8"/>
+          <circle cx="150" cy="116" r="6"/><circle cx="178" cy="92" r="7"/><circle cx="204" cy="112" r="6"/>
+          <circle cx="76" cy="132" r="5"/><circle cx="106" cy="142" r="7"/><circle cx="140" cy="134" r="5"/>
+          <circle cx="170" cy="144" r="7"/><circle cx="200" cy="134" r="5"/>
+        </g>
+        <path d="M108 38c0-10 14-10 14 0M130 34c0-10 14-10 14 0" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="130" cy="26" r="5" fill="#C0392B"/>
+      </svg>
+      <p class="hg-hook">"Kue Medan yang namanya Ambon: kenyal, berongga seperti sarang lebah."</p>
+      <a class="hg-btn" href="https://facebook.com/reel/1177426738337358/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Tonton di Facebook
+      </a>
+    </article>
+
+    <article class="hg-card hg-card--alt">
+      <span class="hg-tape hg-tape--l" aria-hidden="true"></span>
+      <span class="hg-tape hg-tape--r" aria-hidden="true"></span>
+      <span class="hg-label">EPISODE 2</span>
+      <h3 class="hg-food">Rendang</h3>
+      <p class="hg-region">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        Sumatera Barat
+      </p>
+      <svg class="hg-art" viewBox="0 0 260 180" role="img" aria-label="Ilustrasi rendang: mangkuk berisi daging cokelat">
+        <ellipse cx="130" cy="168" rx="110" ry="8" fill="rgba(26,26,24,.2)"/>
+        <path d="M30 80h200c0 50-40 84-100 84S30 130 30 80z" fill="#8B4513" stroke="#1A1A18" stroke-width="4"/>
+        <ellipse cx="130" cy="80" rx="100" ry="14" fill="#5D2E0C" stroke="#1A1A18" stroke-width="4"/>
+        <g fill="#4A2309">
+          <circle cx="75" cy="98" r="11"/><circle cx="110" cy="108" r="10"/><circle cx="148" cy="100" r="12"/>
+          <circle cx="182" cy="112" r="9"/><circle cx="95" cy="132" r="9"/><circle cx="140" cy="138" r="10"/>
+        </g>
+        <path d="M70 46c-8-8 4-12 0-22M130 40c-8-8 4-12 0-24M190 46c-8-8 4-12 0-22" fill="none" stroke="#2E7D32" stroke-width="4" stroke-linecap="round"/>
+        <path d="M22 96h14M224 96h14" stroke="#1A1A18" stroke-width="4" stroke-linecap="round"/>
+        <rect x="108" y="28" width="44" height="10" rx="4" fill="#C0392B" stroke="#1A1A18" stroke-width="2"/>
+      </svg>
+      <p class="hg-hook">"Makanan terenak di dunia versi CNN, dimasak berjam-jam sampai kering kehitaman."</p>
+      <a class="hg-btn" href="https://facebook.com/reel/4350621615228422/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Tonton di Facebook
+      </a>
+    </article>
+
+  </div>
+</section>
+<!-- ===== astra-segera ===== -->
+<section id="segera-tayang" class="as-segera">
+  <div class="as-wrap">
+    <h2 class="as-heading"><span class="as-heading-text">SEGERA TAYANG</span></h2>
+    <p class="as-schedule">Episode baru tayang <strong>5x sehari</strong> di Facebook — 07.05 • 10.05 • 13.05 • 16.05 • 19.05 WIB</p>
+    <div class="as-grid">
+      <article class="as-card">
+        <span class="as-ep">EP 3</span>
+        <h3 class="as-title">Pempek</h3>
+        <p class="as-region">Palembang, Sumatera Selatan</p>
+        <p class="as-hook">nama dari 'apek', cuko asam pedas</p>
+      </article>
+      <article class="as-card as-card--tape">
+        <span class="as-tape" aria-hidden="true"></span>
+        <span class="as-ep">EP 4</span>
+        <h3 class="as-title">Rawon</h3>
+        <p class="as-region">Jawa Timur</p>
+        <p class="as-hook">sup hitam kluwek, disebut di Prasasti Taji 901 M</p>
+      </article>
+      <article class="as-card as-card--tape">
+        <span class="as-tape" aria-hidden="true"></span>
+        <span class="as-ep">EP 5</span>
+        <h3 class="as-title">Gudeg</h3>
+        <p class="as-region">Yogyakarta</p>
+        <p class="as-hook">nangka muda dimasak berjam-jam, manis legit</p>
+      </article>
+      <article class="as-card">
+        <span class="as-ep">EP 6</span>
+        <h3 class="as-title">Coto Makassar</h3>
+        <p class="as-region">Sulawesi Selatan</p>
+        <p class="as-hook">kuah kacang rempah 40 macam, sejak Kerajaan Gowa</p>
+      </article>
+      <article class="as-card as-card--tape">
+        <span class="as-tape" aria-hidden="true"></span>
+        <span class="as-ep">EP 7</span>
+        <h3 class="as-title">Ayam Betutu</h3>
+        <p class="as-region">Bali</p>
+        <p class="as-hook">ayam utuh bumbu base genep, dimasak lama</p>
+      </article>
+      <article class="as-card as-card--tape">
+        <span class="as-tape" aria-hidden="true"></span>
+        <span class="as-ep">EP 8</span>
+        <h3 class="as-title">Papeda</h3>
+        <p class="as-region">Papua</p>
+        <p class="as-hook">bubur sagu lengket, dimakan dengan ikan kuah kuning</p>
+      </article>
+      <article class="as-card">
+        <span class="as-ep">EP 9</span>
+        <h3 class="as-title">Kerak Telor</h3>
+        <p class="as-region">Jakarta (Betawi)</p>
+        <p class="as-hook">dimasak di wajan dibalik menghadap api</p>
+      </article>
+      <article class="as-card as-card--tape">
+        <span class="as-tape" aria-hidden="true"></span>
+        <span class="as-ep">EP 10</span>
+        <h3 class="as-title">Mie Aceh</h3>
+        <p class="as-region">Aceh</p>
+        <p class="as-hook">mie kari pedas, pengaruh India-Tiongkok-Melayu</p>
+      </article>
+      <article class="as-card as-card--tape">
+        <span class="as-tape" aria-hidden="true"></span>
+        <span class="as-ep">EP11</span>
+        <h3 class="as-title">Soto Kudus</h3>
+        <p class="as-region">Jawa Tengah</p>
+        <p class="as-hook">pantang daging sapi, warisan Sunan Kudus</p>
+      </article>
+      <article class="as-card">
+        <span class="as-ep">EP12</span>
+        <h3 class="as-title">Sate Padang</h3>
+        <p class="as-region">Sumatera Barat</p>
+        <p class="as-hook">kuah kuning kental, tiga varian daerah</p>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- ===== grok-daerah ===== -->
+<section id="daerah" class="gd-daerah">
+  <h2 class="gd-title">JELAJAH PER DAERAH</h2>
+  <p class="gd-subtitle">Setiap daerah punya cita rasa yang tak terlupakan!</p>
+  <div class="gd-grid">
+    <div class="gd-card">
+      <div class="gd-tape">SUMATERA</div>
+      <div class="gd-label">
+        SUMATERA
+        <span class="gd-count">10</span>
+      </div>
+      <svg class="gd-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 22h20L12 2z" fill="var(--daun)" stroke="var(--hitam)" stroke-width="4"/>
+      </svg>
+      <div class="gd-foods">
+        <span class="gd-chip">Pempek</span>
+        <span class="gd-chip highlight">Mie Aceh</span>
+        <span class="gd-chip">Sate Padang</span>
+        <span class="gd-chip">Arsik</span>
+        <span class="gd-chip highlight">Mie Gomak</span>
+        <span class="gd-chip">Tempoyak</span>
+        <span class="gd-chip">Mie Celor</span>
+        <span class="gd-chip">Seruit</span>
+        <span class="gd-chip highlight">Lempah Kuning</span>
+        <span class="gd-chip">Lemang</span>
+      </div>
+    </div>
+    <div class="gd-card">
+      <div class="gd-tape">JAWA</div>
+      <div class="gd-label">
+        JAWA
+        <span class="gd-count">21</span>
+      </div>
+      <svg class="gd-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 22h20L12 2z" fill="var(--daun)" stroke="var(--hitam)" stroke-width="4"/>
+      </svg>
+      <div class="gd-foods">
+        <span class="gd-chip">Rawon</span>
+        <span class="gd-chip highlight">Gudeg</span>
+        <span class="gd-chip">Kerak Telor</span>
+        <span class="gd-chip highlight">Soto Kudus</span>
+        <span class="gd-chip">Nasi Liwet</span>
+        <span class="gd-chip highlight">Klepon</span>
+        <span class="gd-chip">Gado-Gado</span>
+        <span class="gd-chip highlight">Nasi Kuning</span>
+        <span class="gd-chip">Bakso</span>
+        <span class="gd-chip highlight">Opor Ayam</span>
+        <span class="gd-chip">Soto Lamongan</span>
+        <span class="gd-chip highlight">Sate Madura</span>
+        <span class="gd-chip">Soto Betawi</span>
+        <span class="gd-chip highlight">Nasi Jamblang</span>
+        <span class="gd-chip">Tahu Gejrot</span>
+        <span class="gd-chip highlight">Batagor</span>
+        <span class="gd-chip">Nasi Timbel</span>
+        <span class="gd-chip highlight">Karedok</span>
+        <span class="gd-chip">Laksa Bogor</span>
+        <span class="gd-chip highlight">Pecel Madiun</span>
+        <span class="gd-chip">Empal Gentong</span>
+      </div>
+    </div>
+    <div class="gd-card">
+      <div class="gd-tape">BALI & NUSA</div>
+      <div class="gd-label">
+        BALI & NUSA TENGGARA
+        <span class="gd-count">3</span>
+      </div>
+      <svg class="gd-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 22h20L12 2z" fill="var(--daun)" stroke="var(--hitam)" stroke-width="4"/>
+      </svg>
+      <div class="gd-foods">
+        <span class="gd-chip">Ayam Betutu</span>
+        <span class="gd-chip highlight">Ayam Taliwang</span>
+        <span class="gd-chip">Se'i Sapi</span>
+      </div>
+    </div>
+    <div class="gd-card">
+      <div class="gd-tape">KALIMANTAN</div>
+      <div class="gd-label">
+        KALIMANTAN
+        <span class="gd-count">2</span>
+      </div>
+      <svg class="gd-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 22h20L12 2z" fill="var(--daun)" stroke="var(--hitam)" stroke-width="4"/>
+      </svg>
+      <div class="gd-foods">
+        <span class="gd-chip">Soto Banjar</span>
+        <span class="gd-chip highlight">Ayam Cincane</span>
+      </div>
+    </div>
+    <div class="gd-card">
+      <div class="gd-tape">SULAWESI</div>
+      <div class="gd-label">
+        SULAWESI
+        <span class="gd-count">10</span>
+      </div>
+      <svg class="gd-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 22h20L12 2z" fill="var(--daun)" stroke="var(--hitam)" stroke-width="4"/>
+      </svg>
+      <div class="gd-foods">
+        <span class="gd-chip">Coto Makassar</span>
+        <span class="gd-chip highlight">Tinutuan</span>
+        <span class="gd-chip">Konro</span>
+        <span class="gd-chip highlight">Es Pisang Ijo</span>
+        <span class="gd-chip">Woku</span>
+        <span class="gd-chip highlight">Klappertaart</span>
+        <span class="gd-chip">Binte Biluhuta</span>
+        <span class="gd-chip highlight">Kaledo</span>
+        <span class="gd-chip">Sinonggi</span>
+        <span class="gd-chip highlight">Panada</span>
+      </div>
+    </div>
+    <div class="gd-card">
+      <div class="gd-tape">MALUKU & PAPUA</div>
+      <div class="gd-label">
+        MALUKU & PAPUA
+        <span class="gd-count">3</span>
+      </div>
+      <svg class="gd-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L2 22h20L12 2z" fill="var(--daun)" stroke="var(--hitam)" stroke-width="4"/>
+      </svg>
+      <div class="gd-foods">
+        <span class="gd-chip">Papeda</span>
+        <span class="gd-chip highlight">Ikan Kuah Asam</span>
+        <span class="gd-chip">Gohu Ikan</span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== glm-fakta ===== -->
+<!-- ================= SECTION 1 : FAKTA UNIK ================= -->
+<section id="fakta" class="gf-wrap gf-fakta">
+  <h2 class="gf-section-title"><span class="gf-hl">FAKTA UNIK</span></h2>
+  <p class="gf-headnote">SENTUH / KLIK UNTUK GANTI &rarr;</p>
+
+  <div class="gf-card">
+    <span class="gf-tape" aria-hidden="true"></span>
+
+    <div class="gf-cardlabel">
+      <span class="gf-label">TAHUKAH KAMU?</span>
+    </div>
+
+    <div class="gf-stage" id="gfStage" aria-live="polite">
+      <div class="gf-slide gf-active">
+        <p class="gf-facttext"><span class="gf-hl">Bika Ambon</span> bukan dari Ambon &mdash; kue ini asli <span class="gf-hl">Medan</span>, namanya konon dari Jalan Ambon tempat pertama dijual.</p>
+        <span class="gf-num">FAKTA 1 / 8</span>
+      </div>
+      <div class="gf-slide">
+        <p class="gf-facttext">Rendang dinobatkan <span class="gf-hl">CNN</span> sebagai makanan terenak di dunia pada <span class="gf-hl">2011</span>, dan lagi-lagi nomor satu pada <span class="gf-hl">2017</span>.</p>
+        <span class="gf-num">FAKTA 2 / 8</span>
+      </div>
+      <div class="gf-slide">
+        <p class="gf-facttext">Rawon, sup hitam dari <span class="gf-hl">kluwek</span>, sudah disebut dalam <span class="gf-hl">Prasasti Taji</span> tahun 901 Masehi.</p>
+        <span class="gf-num">FAKTA 3 / 8</span>
+      </div>
+      <div class="gf-slide">
+        <p class="gf-facttext">Kerak telor dimasak dengan wajan dibalik <span class="gf-hl">menghadap api</span> supaya permukaannya kering dan harum.</p>
+        <span class="gf-num">FAKTA 4 / 8</span>
+      </div>
+      <div class="gf-slide">
+        <p class="gf-facttext"><span class="gf-hl">Soto Kudus</span> memakai daging kerbau/ayam karena <span class="gf-hl">Sunan Kudus</span> melarang menyembelih sapi untuk menghormati umat Hindu.</p>
+        <span class="gf-num">FAKTA 5 / 8</span>
+      </div>
+      <div class="gf-slide">
+        <p class="gf-facttext"><span class="gf-hl">Papeda</span> dari sagu dimakan dengan cara digulung memakai sumpit kayu bernama <span class="gf-hl">gata-gata</span>.</p>
+        <span class="gf-num">FAKTA 6 / 8</span>
+      </div>
+      <div class="gf-slide">
+        <p class="gf-facttext">Nama <span class="gf-hl">pempek</span> konon berasal dari panggilan <span class="gf-hl">&ldquo;apek&rdquo;</span> untuk penjual Tionghoa yang pertama menjajakannya di Palembang.</p>
+        <span class="gf-num">FAKTA 7 / 8</span>
+      </div>
+      <div class="gf-slide">
+        <p class="gf-facttext"><span class="gf-hl">Gudeg</span> dimasak berjam-jam sampai nangka mudanya berwarna <span class="gf-hl">cokelat kemerahan</span> dan manis legit.</p>
+        <span class="gf-num">FAKTA 8 / 8</span>
+      </div>
+    </div>
+
+    <div class="gf-controls">
+      <button class="gf-arrow" id="gfPrev" type="button" aria-label="Fakta sebelumnya">&#8592;</button>
+      <div class="gf-dots" id="gfDots" role="group" aria-label="Pilih fakta"></div>
+      <button class="gf-arrow" id="gfNext" type="button" aria-label="Fakta berikutnya">&#8594;</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 2 : TENTANG SERI INI ================= -->
+<section id="tentang" class="gf-wrap gf-tentang">
+  <h2 class="gf-section-title"><span class="gf-hl">TENTANG SERI INI</span></h2>
+
+  <div class="gf-card gf-about-card">
+    <span class="gf-tape" aria-hidden="true"></span>
+
+    <div class="gf-cardlabel" style="margin-bottom:1.1rem;">
+      <span class="gf-label">SERI VIDEO FACEBOOK</span>
+    </div>
+
+    <p>Seri video Facebook yang menceritakan <strong>sejarah</strong>, <strong>filosofi</strong>, dan <strong>fakta unik</strong> makanan khas daerah Indonesia &mdash; dibawakan dengan gaya <strong>kolase kertas</strong> dan <strong>teks kinetik</strong>.</p>
+
+    <p>Tayang <strong>5&times; sehari</strong> (07.05, 10.05, 13.05, 16.05, 19.05 WIB) di profil Facebook <strong>Ken Xeun</strong>; tiap episode editingnya ditingkatkan.</p>
+
+    <div class="gf-badges">
+      <span class="gf-badge">KOLASE KERTAS</span>
+      <span class="gf-badge gf-b2">TEKS KINETIK</span>
+      <span class="gf-badge gf-b3">5X SEHARI</span>
+    </div>
+
+    <div class="gf-jadwal">
+      <div class="gf-jadwal-label">JADWAL TAYANG &mdash; WIB</div>
+      <div class="gf-jam">
+        <span>07.05</span><span>10.05</span><span>13.05</span><span>16.05</span><span>19.05</span>
+      </div>
+    </div>
+
+    <p class="gf-foot">DIBUAT DENGAN KERTAS, GUNTING &amp; SELOTIP</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+
+  var stage = document.getElementById('gfStage');
+  if (!stage) return;
+  var slides = stage.querySelectorAll('.gf-slide');
+  var dotsBox = document.getElementById('gfDots');
+  var prevBtn = document.getElementById('gfPrev');
+  var nextBtn = document.getElementById('gfNext');
+  var n = slides.length;
+  var i = 0;
+  var timer = null;
+
+  for (var d = 0; d < n; d++) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'gf-dot' + (d === 0 ? ' gf-on' : '');
+    b.setAttribute('aria-label', 'Fakta ' + (d + 1));
+    (function (idx, btn) {
+      btn.addEventListener('click', function () { go(idx, true); });
+    })(d, b);
+    dotsBox.appendChild(b);
+  }
+  var dots = dotsBox.children;
+
+  function go(k, user) {
+    i = (k + n) % n;
+    for (var j = 0; j < n; j++) {
+      slides[j].classList.toggle('gf-active', j === i);
+    }
+    for (var m = 0; m < dots.length; m++) {
+      dots[m].classList.toggle('gf-on', m === i);
+    }
+    if (user) restart();
+  }
+
+  function next() { go(i + 1); }
+
+  function start() {
+    stop();
+    timer = setInterval(next, 4000);
+  }
+
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  function restart() {
+    stop();
+    start();
+  }
+
+  nextBtn.addEventListener('click', function () { go(i + 1, true); });
+  prevBtn.addEventListener('click', function () { go(i - 1, true); });
+
+  var card = stage.closest('.gf-card');
+  ['mouseenter', 'touchstart', 'focusin'].forEach(function (evt) {
+    card.addEventListener(evt, stop, { passive: true });
+  });
+  ['mouseleave', 'touchend', 'focusout'].forEach(function (evt) {
+    card.addEventListener(evt, restart, { passive: true });
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { stop(); } else { start(); }
+  });
+
+  start();
+})();
+</script>
+<!-- ===== deepseek-footer ===== -->
+<footer class="df-footer">
+
+  <!-- dekorasi flat -->
+  <span class="df-deco df-deco--chili" aria-hidden="true">
+    <svg viewBox="0 0 100 100" role="presentation">
+      <path d="M62 20c9-6 19-6 24 0 3 4 1 9-5 9-4 0-8-1-12 2" fill="none" stroke="#2E7D32" stroke-width="7" stroke-linecap="round"/>
+      <path d="M66 26c-13 5-24 18-30 33-4 10-2 19 6 22 9 3 18-4 25-15 8-13 12-27 9-36-1-4-5-6-10-4z" fill="#C0392B"/>
+      <path d="M64 32c-10 6-18 16-23 27" fill="none" stroke="#E8705C" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+      <path d="M63 22c2-7 8-11 15-10-1 7-6 11-13 12" fill="#2E7D32"/>
+    </svg>
+  </span>
+
+  <span class="df-deco df-deco--chili2" aria-hidden="true">
+    <svg viewBox="0 0 100 100" role="presentation">
+      <path d="M70 30c-12 6-22 17-27 29-3 8-1 15 5 17 7 2 14-3 19-12 7-11 10-22 8-29-1-3-3-6-5-5z" fill="#C0392B"/>
+      <path d="M66 24c1-6 6-9 12-8-1 6-5 9-11 10z" fill="#2E7D32"/>
+    </svg>
+  </span>
+
+  <span class="df-deco df-deco--leaf" aria-hidden="true">
+    <svg viewBox="0 0 100 100" role="presentation">
+      <path d="M20 82C18 52 38 22 78 14c6 40-18 66-58 68z" fill="#2E7D32"/>
+      <path d="M24 80c12-20 26-36 46-48" fill="none" stroke="#7FB77E" stroke-width="4" stroke-linecap="round"/>
+      <path d="M38 60c6 2 12 2 18-1M46 48c6 2 12 2 18-2M55 38c6 1 11 0 16-3" fill="none" stroke="#7FB77E" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </span>
+
+  <div class="df-wrap">
+    <div class="df-cardwrap">
+      <span class="df-tape df-tape--tl" aria-hidden="true"></span>
+      <span class="df-tape df-tape--tr" aria-hidden="true"></span>
+      <span class="df-tape df-tape--br" aria-hidden="true"></span>
+
+      <article class="df-card">
+        <p class="df-eyebrow">Makanan Khas Indonesia</p>
+
+        <h2 class="df-title">
+          <span class="mk-highlight df-hl">Jangan Sampai Ketinggalan!</span>
+        </h2>
+
+        <p class="df-lead">
+          Episode baru tayang <strong>5x sehari</strong> — pukul
+          <strong>07.05, 10.05, 13.05, 16.05,</strong> dan <strong>19.05 WIB</strong>
+          di Facebook <strong>Ken Xeun</strong>.
+        </p>
+
+        <ul class="df-times" aria-label="Jadwal tayang harian, WIB">
+          <li>07.05</li>
+          <li>10.05</li>
+          <li>13.05</li>
+          <li>16.05</li>
+          <li>19.05</li>
+        </ul>
+
+        <a class="df-btn" href="https://facebook.com/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="#ffffff" d="M15.6 8.3h-2.2V6.9c0-.6.4-.8.7-.8h1.5V3.4h-2c-2.3 0-2.8 1.7-2.8 2.8v2.1H9.2v2.7h1.6v8.6h2.6v-8.6h1.8l.4-2.7z"/>
+          </svg>
+          <span>Ikuti di Facebook</span>
+        </a>
+        <span class="df-btn-sub">Gratis · tanpa biaya · tayang tiap hari</span>
+      </article>
+    </div>
+  </div>
+
+  <nav class="df-nav" aria-label="Navigasi halaman">
+    <span class="df-nav-t">Lihat juga</span>
+    <ul>
+      <li><a href="#galeri">Episode Terbit</a></li>
+      <li><a href="#segera-tayang">Segera Tayang</a></li>
+      <li><a href="#daerah">Jelajah Daerah</a></li>
+      <li><a href="#fakta">Fakta Unik</a></li>
+      <li><a href="#tentang">Tentang</a></li>
+    </ul>
+  </nav>
+
+  <div class="df-credits">
+    <p class="df-credits-label">
+      <b>Makanan Khas Indonesia</b>
+      <span class="df-dot">•</span>
+      dibuat oleh tim agent AI: Hermes, Haiku, Astra, Grok, GLM &amp; DeepSeek
+    </p>
+  </div>
+
+  <p class="df-copy">
+    © 2026 Ken Xeun — cerita kuliner Nusantara, satu episode sekali tayang.
+  </p>
+
+</footer>
+</body>
+</html>
